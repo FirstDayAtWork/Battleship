@@ -1,4 +1,4 @@
-import type { Room } from './database/database.ts';
+import type { Room, Winners } from './database/database.ts';
 
 export type RegReq = {
   type: 'reg';
@@ -28,7 +28,28 @@ export type UpdateRoom = {
   id: 0;
 };
 
+export type UpdateWinners = {
+  type: 'update_winners';
+  data: Winners[];
+  id: 0;
+};
+
 export type Client = {
   name: string;
   password: string;
+};
+
+export type RoomIndex = {
+  indexRoom: number | string;
+};
+
+export type CreateGame = {
+  type: 'create_game';
+  data: GameData;
+  id: 0;
+};
+
+export type GameData = {
+  idGame: number | string;
+  idPlayer: number | string;
 };
