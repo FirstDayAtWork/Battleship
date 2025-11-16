@@ -1,3 +1,5 @@
+import type { Room } from './database/database.ts';
+
 export type RegReq = {
   type: 'reg';
   data: {
@@ -18,4 +20,15 @@ export type RegData = {
   index: number | string;
   error: boolean;
   errorText: string;
+};
+
+export type UpdateRoom = {
+  type: 'update_room';
+  data: Room[];
+  id: 0;
+};
+
+export type Client = {
+  name: string;
+  password: string;
 };

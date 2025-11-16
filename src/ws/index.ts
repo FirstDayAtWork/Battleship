@@ -1,5 +1,9 @@
 import { WebSocketServer } from 'ws';
 import { regUser } from './register.ts';
+import { db, rooms } from '../database/database.ts';
+import { updateRoom } from './updateRoom.ts';
+import { createRoom } from './createRoom.ts';
+import type { Client } from '../types.ts';
 
 export const createWS = (PORT: string | number) => {
   const wss = new WebSocketServer({ port: +PORT });
@@ -18,9 +22,22 @@ export const createWS = (PORT: string | number) => {
       try {
         data = JSON.parse(message.toString());
 
-        if (data.type && data.type === 'reg') {
-          const parsedData = JSON.parse(data.data);
-          await regUser(parsedData, ws);
+        switch (data.type) {
+          case 'reg':
+            const parsedData: Client = JSON.parse(data?.data ?? '');
+            await regUser(parsedData, ws, db);
+            updateRoom(rooms, db);
+            break;
+          case 'update_room':
+            updateRoom(rooms, db);
+            break;
+          case 'create_room':
+            const currentUsername = db.find((user) => user.ws === ws)?.username ?? '';
+            createRoom(rooms, currentUsername);
+            updateRoom(rooms, db);
+            break;
+          default:
+            break;
         }
       } catch (error) {
         console.log('Error', error);

@@ -1,5 +1,6 @@
 import type { RegData } from '../types.ts';
 import type { DB_User } from './database.ts';
+import type { WebSocket } from 'ws';
 
 export function getData(db: DB_User[]) {}
 
@@ -9,6 +10,7 @@ export async function postData(
     name: string;
     password: string;
   },
+  ws: WebSocket,
 ): Promise<RegData> {
   return new Promise((resolve, reject) => {
     if (db.find((item) => item.username === data.name)) {
@@ -22,7 +24,7 @@ export async function postData(
     resolve('Success');
   })
     .then((message) => {
-      db.push({ username: data.name, password: data.password });
+      db.push({ username: data.name, password: data.password, ws });
       console.log(message);
       const index = db.findIndex((item) => item.username === data.name);
       return {
